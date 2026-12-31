@@ -1,32 +1,29 @@
-# 🕵️‍♂️ Credit Card Fraud Detection
+# Credit Card Fraud Detection
 
-This project uses machine learning to detect fraudulent credit card transactions.
+A machine learning learning project comparing a Decision Tree classifier with a linear Support Vector Machine (SVM) on an imbalanced transaction dataset.
 
-## 📊 Dataset
-- Dataset used: `creditcard.csv` (from Kaggle)
-- Contains 284,807 transactions, with only 492 fraud cases.
-
-## 🧠 Models Used
-- Decision Tree Classifier
-- Support Vector Machine (SVM)
-
-## 📈 Evaluation Metrics
-- Precision
-- Recall
-- F1-score
-- Confusion Matrix
-
-## 🚀 How to Run
-
-1. Install the required libraries:
-```bash
-pip install -r requirements.txt
 ## Dataset
 
-The dataset used for this project is available on Kaggle:
+The project uses the [Credit Card Fraud Detection dataset on Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). Download `creditcard.csv` and place it beside `main.py`. The dataset is not bundled in this repository.
 
-🔗 [Credit Card Fraud Detection Dataset – Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud)
+## Approach
 
-To run this project:
-1. Download the dataset from the link above.
-2. Place `creditcard.csv` in the root directory of this project.
+1. Load the dataset with pandas and separate the features from the `Class` target.
+2. Split the data into training (70%) and test (30%) sets.
+3. Train a Decision Tree and a linear SVM.
+4. Report the confusion matrix, precision, recall, and F1-score for each model.
+
+## Getting started
+
+```bash
+git clone https://github.com/nawaf-Alharthi/Credit_Card_Fraud_Detection.git
+cd Credit_Card_Fraud_Detection
+python -m pip install -r requirements.txt
+python main.py
+```
+
+## Limitations
+
+Fraud is rare in this dataset; accuracy alone is not an adequate measure of performance. The current project uses a single train/test split and has not established production readiness. The linear SVM may take considerable time on the full dataset. Additional evaluation, class-imbalance handling, and reproducibility checks are future improvements.
+
+This is a portfolio learning project, not a production fraud-detection system.
