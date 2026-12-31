@@ -15,8 +15,8 @@ A machine learning portfolio project comparing two supervised classifiers for id
 ## Workflow
 
 1. Load the transaction dataset and separate the features from the `Class` target.
-2. Split the data into 70% training and 30% testing sets using a fixed split seed.
-3. Train a Decision Tree classifier and a linear SVM.
+2. Use a stratified 70/30 split with a fixed seed to preserve class proportions.
+3. Train a seeded Decision Tree and a linear SVM with feature scaling fitted on training data only.
 4. Evaluate both models on the held-out test set.
 
 ## Run locally
@@ -36,10 +36,13 @@ The script prints a confusion matrix and classification report for each model. P
 
 Benchmark scores are not included because a reproducible evaluation run has not been recorded here.
 
+## Tests
+
+Run `python -m unittest -v` to verify the evaluation workflow on synthetic data. This does not establish real-world model performance.
+
 ## Limitations and next steps
 
-- Add stratified splitting, cross-validation and fixed model seeds.
-- Explore scaling for SVM and methods to address class imbalance.
+- Add cross-validation and compare methods to address class imbalance.
 - Compare fraud-class performance and runtime; a linear SVM may be slow on the full dataset.
 
 This is a portfolio learning project, not a production fraud detection system.
