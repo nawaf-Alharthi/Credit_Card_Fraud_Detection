@@ -19,6 +19,21 @@ A machine learning portfolio project comparing two supervised classifiers for id
 3. Train a seeded Decision Tree and a linear SVM with feature scaling fitted on training data only.
 4. Evaluate both models on the held-out test set.
 
+## Model pipeline
+
+```mermaid
+flowchart TD
+    A[Transaction data] --> B[Features and class label]
+    B --> C[Stratified train-test split]
+    C --> D[Train Decision Tree]
+    C --> E[Fit scaler and train linear SVM]
+    D --> F[Evaluate on held-out test set]
+    E --> F
+    C --> G[Hold out test data]
+    G --> F
+    F --> H[Confusion matrix, precision, recall, F1-score]
+```
+
 ## Run locally
 
 Download `creditcard.csv` from the [Credit Card Fraud Detection dataset on Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and place it beside `main.py`. The dataset is not included in this repository.
