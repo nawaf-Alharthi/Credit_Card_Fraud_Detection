@@ -1,19 +1,27 @@
 # Credit Card Fraud Detection
 
-A machine learning learning project comparing a Decision Tree classifier with a linear Support Vector Machine (SVM) on an imbalanced transaction dataset.
+A machine learning portfolio project comparing two supervised classifiers for identifying potentially fraudulent credit card transactions in an imbalanced dataset.
 
-## Dataset
+## Project overview
 
-The project uses the [Credit Card Fraud Detection dataset on Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud). Download `creditcard.csv` and place it beside `main.py`. The dataset is not bundled in this repository.
+| Aspect | Details |
+| --- | --- |
+| Domain | Financial data analytics |
+| Problem | Binary classification on imbalanced data |
+| Models | Decision Tree and linear Support Vector Machine (SVM) |
+| Evaluation | Confusion matrix, precision, recall, F1-score |
+| Tools | Python, pandas, scikit-learn |
 
-## Approach
+## Workflow
 
-1. Load the dataset with pandas and separate the features from the `Class` target.
-2. Split the data into training (70%) and test (30%) sets.
-3. Train a Decision Tree and a linear SVM.
-4. Report the confusion matrix, precision, recall, and F1-score for each model.
+1. Load the transaction dataset and separate the features from the `Class` target.
+2. Split the data into 70% training and 30% testing sets using a fixed split seed.
+3. Train a Decision Tree classifier and a linear SVM.
+4. Evaluate both models on the held-out test set.
 
-## Getting started
+## Run locally
+
+Download `creditcard.csv` from the [Credit Card Fraud Detection dataset on Kaggle](https://www.kaggle.com/datasets/mlg-ulb/creditcardfraud) and place it beside `main.py`. The dataset is not included in this repository.
 
 ```bash
 git clone https://github.com/nawaf-Alharthi/Credit_Card_Fraud_Detection.git
@@ -22,8 +30,16 @@ python -m pip install -r requirements.txt
 python main.py
 ```
 
-## Limitations
+## Evaluation
 
-Fraud is rare in this dataset; accuracy alone is not an adequate measure of performance. The current project uses a single train/test split and has not established production readiness. The linear SVM may take considerable time on the full dataset. Additional evaluation, class-imbalance handling, and reproducibility checks are future improvements.
+The script prints a confusion matrix and classification report for each model. Precision, recall and F1-score for the fraud class are more informative than overall accuracy alone because fraud is rare.
 
-This is a portfolio learning project, not a production fraud-detection system.
+Benchmark scores are not included because a reproducible evaluation run has not been recorded here.
+
+## Limitations and next steps
+
+- Add stratified splitting, cross-validation and fixed model seeds.
+- Explore scaling for SVM and methods to address class imbalance.
+- Compare fraud-class performance and runtime; a linear SVM may be slow on the full dataset.
+
+This is a portfolio learning project, not a production fraud detection system.
