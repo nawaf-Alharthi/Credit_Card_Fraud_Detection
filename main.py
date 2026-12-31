@@ -1,3 +1,5 @@
+from pathlib import Path
+
 import pandas as pd
 from sklearn.model_selection import train_test_split
 from sklearn.tree import DecisionTreeClassifier
@@ -5,7 +7,7 @@ from sklearn.svm import SVC
 from sklearn.metrics import classification_report, confusion_matrix
 import matplotlib.pyplot as plt
 #قراءة البيانات
-data = pd.read_csv('/Users/nawaf/Desktop/datasets/creditcard.csv')
+data = pd.read_csv(Path(__file__).resolve().parent / 'creditcard.csv')
 print(data.head())
 #تقسيم البيانات
 x = data.drop('Class', axis = 1 ) #حذف كل الاعمدة الميزات ماعدا عمود (class)
